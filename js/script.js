@@ -44,7 +44,7 @@ const cars = [
         model: 'Rio',
         year: 2022,
         price: 989000,
-        image: '/images/cars/lanzamiento-kia-rio-2022.jpg',
+        image: 'images/cars/lanzamiento-kia-rio-2022.jpg',
     },
     {
         id: 2,
@@ -52,7 +52,7 @@ const cars = [
         model: 'Creta',
         year: 2023,
         price: 1650000,
-        image: '/images/cars/creta.jpg',
+        image: 'images/cars/creta.jpg',
     },
     {
         id: 3,
@@ -60,7 +60,7 @@ const cars = [
         model: 'Vesta',
         year: 2021,
         price: 720000,
-        image: '/images/cars/1446813240_vesta_sedan_9.jpg',
+        image: 'images/cars/1446813240_vesta_sedan_9.jpg',
     },
     {
         id: 4,
@@ -68,7 +68,7 @@ const cars = [
         model: 'Granta',
         year: 2023,
         price: 650000,
-        image: '/images/cars/1404133410_granta_2.jpg',
+        image: 'images/cars/1404133410_granta_2.jpg',
     },
     {
         id: 5,
@@ -76,7 +76,7 @@ const cars = [
         model: 'Tiggo 4',
         year: 2023,
         price: 1890000,
-        image: '/images/cars/chery-tiggo-4-0.jpg',
+        image: 'images/cars/chery-tiggo-4-0.jpg',
     },
     {
         id: 6,
@@ -84,7 +84,7 @@ const cars = [
         model: 'Coolray',
         year: 2022,
         price: 1790000,
-        image: '/images/cars/Geely-Coolray.jpg',
+        image: 'images/cars/Geely-Coolray.jpg',
     },
     {
         id: 7,
@@ -92,7 +92,7 @@ const cars = [
         model: 'Camry',
         year: 2020,
         price: 2450000,
-        image: '/images/cars/2020_toyota_camry-pic-1188166728336696531-1600x1200.png',
+        image: 'images/cars/2020_toyota_camry-pic-1188166728336696531-1600x1200.png',
     },
     {
         id: 8,
@@ -100,7 +100,7 @@ const cars = [
         model: 'Solaris',
         year: 2021,
         price: 990000,
-        image: '/images/cars/1640381136_7-hdpic-club-p-solyaris-mashina-16.jpg',
+        image: 'images/cars/1640381136_7-hdpic-club-p-solyaris-mashina-16.jpg',
     },
 ];
 
