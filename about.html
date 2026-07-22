@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О компании — Авто72</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+
+            <a href="index.html" class="logo">
+                Авто<span class="logo__accent">72</span>
+            </a>
+
+            <button class="burger" id="burgerButton" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav">
+                <ul class="main-nav__list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about.html" class="is-active">О компании</a></li>
+                    <li><a href="index.html#contacts">Контакты</a></li>
+                </ul>
+                <a href="tel:+73452000072" class="btn btn--accent main-nav__phone">+7 (345) 200-00-72</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="section page-header">
+            <div class="container">
+                <h1 class="page-header__title">О компании Авто72</h1>
+            </div>
+        </section>
+
+        <section class="section about">
+            <div class="container about__inner">
+
+                <div class="about__text">
+                    <p>Авто72 начинался в 2012 году как небольшая площадка на выезде из Тюмени, где продавались всего восемь автомобилей. За это время рынок вокруг нас менялся несколько раз — но правило осталось одно: перед продажей машина проходит такую же проверку, как если бы её покупали для себя.</p>
+                    <p>Сегодня мы работаем с новыми автомобилями от официальных дилеров и с проверенными автомобилями с пробегом, которые проходят диагностику по 125 пунктам. Отдельное внимание уделяем подготовке машин к сибирской зиме: проверяем аккумулятор, антифриз и работу отопителя — то, что в Тюмени решает, доедет автомобиль до дома в мороз или нет.</p>
+                    <p>Наша цель — не продать любую машину любой ценой, а подобрать автомобиль, который прослужит не один сезон. Поэтому в команде работают консультанты, которые сами ездят на тех марках, которые продают, и могут честно рассказать про сильные и слабые стороны каждой модели.</p>
+                </div>
+
+                <img
+                    src="https://placehold.co/900x600/2e4057/ffffff?text=Фото+шоурума+Авто72"
+                    alt="Шоурум автосалона Авто72 в Тюмени"
+                    class="about__image"
+                >
+                <!-- TODO: заменить на реальное фото, нужно: фото шоурума или команды консультантов в помещении салона -->
+
+            </div>
+        </section>
+
+        <section class="section stats">
+            <div class="container">
+                <ul class="stats__list">
+                    <li class="stats__item">
+                        <span class="stats__number">12</span>
+                        <span class="stats__label">лет на рынке</span>
+                    </li>
+                    <li class="stats__item">
+                        <span class="stats__number">3 400+</span>
+                        <span class="stats__label">проданных автомобилей</span>
+                    </li>
+                    <li class="stats__item">
+                        <span class="stats__number">2 900+</span>
+                        <span class="stats__label">довольных клиентов</span>
+                    </li>
+                    <li class="stats__item">
+                        <span class="stats__number">125</span>
+                        <span class="stats__label">пунктов проверки авто</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="road-divider" aria-hidden="true"></div>
+
+        <div class="container site-footer__inner">
+            <div class="footer-col">
+                <p class="logo logo--footer">Авто<span class="logo__accent">72</span></p>
+                <p class="footer-col__text">Продажа новых и проверенных автомобилей в Тюмени с 2012 года.</p>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-col__title">Контакты</h3>
+                <p class="footer-col__text">г. Тюмень, ул. Мельникайте, 123</p>
+                <p class="footer-col__text"><a href="tel:+73452000072">+7 (345) 200-00-72</a></p>
+                <p class="footer-col__text"><a href="mailto:info@auto72.ru">info@auto72.ru</a></p>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-col__title">Разделы</h3>
+                <ul class="footer-col__list">
+                    <li><a href="catalog.html">Каталог автомобилей</a></li>
+                    <li><a href="about.html">О компании</a></li>
+                    <li><a href="index.html#contacts">Как проехать</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container">
+            <p class="site-footer__copy">&copy; <span id="currentYear"></span> Авто72. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

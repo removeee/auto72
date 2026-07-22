@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авто72 — автосалон в Тюмени</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+
+            <a href="index.html" class="logo">
+                Авто<span class="logo__accent">72</span>
+            </a>
+
+            <button class="burger" id="burgerButton" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav" id="mainNav">
+                <ul class="main-nav__list">
+                    <li><a href="index.html" class="is-active">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about.html">О компании</a></li>
+                    <li><a href="index.html#contacts">Контакты</a></li>
+                </ul>
+                <a href="tel:+73452000072" class="btn btn--accent main-nav__phone">+7 (345) 200-00-72</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 1. HERO -->
+        <section class="hero">
+            <div class="hero__overlay"></div>
+            <img
+                src="https://placehold.co/1920x1080/1b2430/6b7785?text=Hero+фон:+автомобиль+на+фоне+заснеженной+трассы"
+                alt="Автомобиль на фоне зимней трассы в Тюмени"
+                class="hero__bg"
+            >
+            <!-- TODO: заменить на реальное фото, нужно: широкий кадр автомобиля на трассе/фоне города Тюмень, желательно в зимнее/сумеречное время суток -->
+
+            <div class="container hero__content">
+                <p class="hero__eyebrow">Автомобили региона 72</p>
+                <h1 class="hero__title">Машина, которая заведётся <br>при минус тридцати</h1>
+                <p class="hero__subtitle">Продажа новых и проверенных автомобилей в Тюмени. Проверяем перед продажей так, будто покупаем себе.</p>
+                <a href="catalog.html" class="btn btn--accent btn--large">Смотреть каталог</a>
+            </div>
+        </section>
+
+        <div class="road-divider" aria-hidden="true"></div>
+
+        <!-- 2. ПРЕИМУЩЕСТВА -->
+        <section class="section advantages">
+            <div class="container">
+                <h2 class="section__title">Почему выбирают нас</h2>
+                <div class="advantages__grid">
+
+                    <article class="advantage-card">
+                        <img src="https://placehold.co/96x96/2e4057/ffffff?text=%E2%9C%93" alt="" class="advantage-card__icon">
+                        <!-- TODO: заменить на реальную иконку, нужно: SVG-иконка "галочка/чек-лист" в фирменных цветах -->
+                        <h3 class="advantage-card__title">125 точек проверки</h3>
+                        <p class="advantage-card__text">Каждый автомобиль проходит диагностику двигателя, ходовой и кузова перед тем, как попасть в каталог.</p>
+                    </article>
+
+                    <article class="advantage-card">
+                        <img src="https://placehold.co/96x96/2e4057/ffffff?text=%25" alt="" class="advantage-card__icon">
+                        <!-- TODO: заменить на реальную иконку, нужно: SVG-иконка "кредитная карта/проценты" -->
+                        <h3 class="advantage-card__title">Кредит и рассрочка</h3>
+                        <p class="advantage-card__text">Работаем с 8 банками-партнёрами. Решение по заявке — в течение часа.</p>
+                    </article>
+
+                    <article class="advantage-card">
+                        <img src="https://placehold.co/96x96/2e4057/ffffff?text=%E2%87%84" alt="" class="advantage-card__icon">
+                        <!-- TODO: заменить на реальную иконку, нужно: SVG-иконка "обмен/trade-in" -->
+                        <h3 class="advantage-card__title">Trade-in</h3>
+                        <p class="advantage-card__text">Оценим ваш автомобиль за 30 минут и учтём его стоимость при покупке нового.</p>
+                    </article>
+
+                    <article class="advantage-card">
+                        <img src="https://placehold.co/96x96/2e4057/ffffff?text=%F0%9F%9A%9A" alt="" class="advantage-card__icon">
+                        <!-- TODO: заменить на реальную иконку, нужно: SVG-иконка "доставка/грузовик" -->
+                        <h3 class="advantage-card__title">Доставка по региону</h3>
+                        <p class="advantage-card__text">Привезём автомобиль в любой город Тюменской области за счёт салона.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ПОПУЛЯРНЫЕ АВТОМОБИЛИ -->
+        <section class="section popular-cars">
+            <div class="container">
+                <h2 class="section__title">Популярные автомобили</h2>
+                <div class="cars-grid">
+
+                    <article class="car-card">
+                        <img src="https://placehold.co/600x400/ecEEF1/2b2f36?text=Kia+Rio" alt="Kia Rio, серый седан" class="car-card__image">
+                        <!-- TODO: заменить на реальное фото, нужно: Kia Rio, серый цвет, вид спереди-сбоку -->
+                        <div class="car-card__body">
+                            <h3 class="car-card__title">Kia Rio, 2022</h3>
+                            <p class="car-card__price">989 000 ₽</p>
+                            <a href="catalog.html" class="btn btn--outline">Подробнее</a>
+                        </div>
+                    </article>
+
+                    <article class="car-card">
+                        <img src="https://placehold.co/600x400/ecEEF1/2b2f36?text=Hyundai+Creta" alt="Hyundai Creta, белый кроссовер" class="car-card__image">
+                        <!-- TODO: заменить на реальное фото, нужно: Hyundai Creta, белый цвет, вид спереди-сбоку -->
+                        <div class="car-card__body">
+                            <h3 class="car-card__title">Hyundai Creta, 2023</h3>
+                            <p class="car-card__price">1 650 000 ₽</p>
+                            <a href="catalog.html" class="btn btn--outline">Подробнее</a>
+                        </div>
+                    </article>
+
+                    <article class="car-card">
+                        <img src="https://placehold.co/600x400/ecEEF1/2b2f36?text=Lada+Vesta" alt="Lada Vesta, синий седан" class="car-card__image">
+                        <!-- TODO: заменить на реальное фото, нужно: Lada Vesta, синий цвет, вид спереди-сбоку -->
+                        <div class="car-card__body">
+                            <h3 class="car-card__title">Lada Vesta, 2021</h3>
+                            <p class="car-card__price">720 000 ₽</p>
+                            <a href="catalog.html" class="btn btn--outline">Подробнее</a>
+                        </div>
+                    </article>
+
+                </div>
+                <p class="popular-cars__more"><a href="catalog.html" class="btn btn--accent">Весь каталог →</a></p>
+            </div>
+        </section>
+
+        <!-- 4. ОТЗЫВЫ -->
+        <section class="section reviews">
+            <div class="container">
+                <h2 class="section__title">Отзывы клиентов</h2>
+                <div class="reviews__grid">
+
+                    <blockquote class="review-card">
+                        <p class="review-card__text">Взял Крету в трейд-ин, доплатил разницу — всё оформили за один день. Машину пригнали уже помытую, с полным баком.</p>
+                        <footer class="review-card__author">Дмитрий, г. Тюмень</footer>
+                    </blockquote>
+
+                    <blockquote class="review-card">
+                        <p class="review-card__text">Долго боялся б/у авто, но тут дали полный отчёт диагностики с фотографиями. Веста ходит уже год без нареканий.</p>
+                        <footer class="review-card__author">Анна, г. Тобольск</footer>
+                    </blockquote>
+
+                    <blockquote class="review-card">
+                        <p class="review-card__text">Оформили рассрочку без первого взноса, ставку одобрили быстрее, чем ожидал. Спасибо за консультацию по кредиту.</p>
+                        <footer class="review-card__author">Игорь, г. Ялуторовск</footer>
+                    </blockquote>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. КОНТАКТЫ -->
+        <section class="section contacts" id="contacts">
+            <div class="container contacts__inner">
+                <div class="contacts__info">
+                    <h2 class="section__title">Как нас найти</h2>
+                    <p class="contacts__text"><strong>Адрес:</strong> г. Тюмень, ул. Мельникайте, 123</p>
+                    <p class="contacts__text"><strong>Телефон:</strong> +7 (345) 200-00-72</p>
+                    <p class="contacts__text"><strong>Режим работы:</strong> ежедневно, 9:00–20:00</p>
+                    <a href="tel:+73452000072" class="btn btn--accent btn--large">Позвонить</a>
+                </div>
+
+                <div class="contacts__map">
+                    <iframe
+                        src="https://yandex.ru/map-widget/v1/?um=constructor%3A0&amp;source=constructor"
+                        width="100%"
+                        height="100%"
+                        frameborder="0"
+                        loading="lazy"
+                        title="Карта проезда к автосалону Авто72 в Тюмени">
+                    </iframe>
+                    <!-- TODO: заменить на реальную ссылку из Яндекс.Карт / Google Maps для настоящего адреса салона -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="road-divider" aria-hidden="true"></div>
+
+        <div class="container site-footer__inner">
+            <div class="footer-col">
+                <p class="logo logo--footer">Авто<span class="logo__accent">72</span></p>
+                <p class="footer-col__text">Продажа новых и проверенных автомобилей в Тюмени с 2012 года.</p>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-col__title">Контакты</h3>
+                <p class="footer-col__text">г. Тюмень, ул. Мельникайте, 123</p>
+                <p class="footer-col__text"><a href="tel:+73452000072">+7 (345) 200-00-72</a></p>
+                <p class="footer-col__text"><a href="mailto:info@auto72.ru">info@auto72.ru</a></p>
+            </div>
+
+            <div class="footer-col">
+                <h3 class="footer-col__title">Разделы</h3>
+                <ul class="footer-col__list">
+                    <li><a href="catalog.html">Каталог автомобилей</a></li>
+                    <li><a href="about.html">О компании</a></li>
+                    <li><a href="index.html#contacts">Как проехать</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container">
+            <p class="site-footer__copy">&copy; <span id="currentYear"></span> Авто72. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

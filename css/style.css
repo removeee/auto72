@@ -1,0 +1,688 @@
+/* ==========================================================================
+   1. RESET И ПЕРЕМЕННЫЕ
+   ========================================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Цветовая палитра: холодные стальные тона + тёплый акцент цвета фар,
+       который "пробивает" холодную гамму — тема дальних дорог и зимы */
+    --color-bg: #F5F6F8;
+    --color-bg-alt: #ECEEF1;
+    --color-dark: #1B2430;
+    --color-primary: #2E4057;
+    --color-accent: #E8871E;
+    --color-accent-dark: #C96F0F;
+    --color-text: #2B2F36;
+    --color-text-muted: #6B7785;
+    --color-white: #FFFFFF;
+    --color-border: #DADFE4;
+
+    --font-display: 'Oswald', sans-serif;
+    --font-body: 'Manrope', sans-serif;
+
+    --container-width: 1160px;
+    --radius: 6px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.5;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Отступ между секциями задаём в одном месте, а не в каждом блоке отдельно —
+   так их проще менять и они не "спорят" друг с другом по specificity */
+.section {
+    padding: 80px 0;
+}
+
+.section__title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: var(--color-primary);
+    margin-bottom: 40px;
+}
+
+
+/* ==========================================================================
+   2. КНОПКИ
+   ========================================================================== */
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: var(--radius);
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.9rem;
+    border: 2px solid transparent;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+}
+
+.btn--accent {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+}
+
+.btn--accent:hover {
+    background-color: var(--color-accent-dark);
+}
+
+.btn--outline {
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    padding: 10px 20px;
+    font-size: 0.8rem;
+}
+
+.btn--outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn--large {
+    padding: 18px 36px;
+    font-size: 1rem;
+}
+
+
+/* ==========================================================================
+   3. ШАПКА / НАВИГАЦИЯ / БУРГЕР
+   ========================================================================== */
+
+.site-header {
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.logo__accent {
+    color: var(--color-accent);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.main-nav__list {
+    display: flex;
+    gap: 28px;
+}
+
+.main-nav__list a {
+    font-weight: 500;
+    color: var(--color-text);
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.main-nav__list a:hover,
+.main-nav__list a.is-active {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+}
+
+.main-nav__phone {
+    white-space: nowrap;
+}
+
+/* Бургер скрыт на десктопе — показываем его только в мобильной media-query ниже */
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.burger span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background-color: var(--color-primary);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+
+/* ==========================================================================
+   4. HERO
+   ========================================================================== */
+
+.hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    color: var(--color-white);
+    overflow: hidden;
+}
+
+.hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(27, 36, 48, 0.55) 0%, rgba(27, 36, 48, 0.85) 100%);
+}
+
+.hero__content {
+    position: relative;
+    max-width: 640px;
+}
+
+.hero__eyebrow {
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+}
+
+.hero__title {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    margin-bottom: 20px;
+}
+
+.hero__subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 32px;
+}
+
+/* Сигнатурный элемент сайта: полоса разметки дороги.
+   Используем её только как редкий разделитель между ключевыми секциями,
+   а не как декорацию на каждом шагу */
+.road-divider {
+    height: 6px;
+    background-image: repeating-linear-gradient(
+        90deg,
+        var(--color-accent) 0px,
+        var(--color-accent) 40px,
+        transparent 40px,
+        transparent 70px
+    );
+}
+
+
+/* ==========================================================================
+   5. ПРЕИМУЩЕСТВА
+   ========================================================================== */
+
+.advantages__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.advantage-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    text-align: left;
+}
+
+.advantage-card__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    margin-bottom: 16px;
+}
+
+.advantage-card__title {
+    font-size: 1.05rem;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.advantage-card__text {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+
+/* ==========================================================================
+   6. КАРТОЧКИ АВТОМОБИЛЕЙ (используются на главной и в каталоге)
+   ========================================================================== */
+
+.cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.car-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.car-card__image {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.car-card__body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.car-card__title {
+    font-size: 1.05rem;
+    color: var(--color-primary);
+    text-transform: none;
+}
+
+.car-card__price {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--color-accent-dark);
+    margin-bottom: 8px;
+}
+
+.car-card .btn {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.popular-cars__more {
+    text-align: center;
+    margin-top: 40px;
+}
+
+
+/* ==========================================================================
+   7. ОТЗЫВЫ
+   ========================================================================== */
+
+.reviews {
+    background-color: var(--color-bg-alt);
+}
+
+.reviews__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.review-card {
+    background-color: var(--color-white);
+    border-radius: var(--radius);
+    padding: 24px;
+    border-left: 3px solid var(--color-accent);
+}
+
+.review-card__text {
+    color: var(--color-text);
+    margin-bottom: 16px;
+    font-style: italic;
+}
+
+.review-card__author {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+
+/* ==========================================================================
+   8. КОНТАКТЫ / КАРТА
+   ========================================================================== */
+
+.contacts__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: stretch;
+}
+
+.contacts__text {
+    margin-bottom: 12px;
+    color: var(--color-text-muted);
+}
+
+.contacts__info .btn {
+    margin-top: 20px;
+}
+
+.contacts__map {
+    min-height: 320px;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.contacts__map iframe {
+    border: 0;
+}
+
+
+/* ==========================================================================
+   9. СТРАНИЦА "О КОМПАНИИ"
+   ========================================================================== */
+
+.page-header {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    padding: 56px 0;
+}
+
+.page-header__title {
+    color: var(--color-white);
+}
+
+.about__inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.about__text p {
+    color: var(--color-text-muted);
+    margin-bottom: 16px;
+}
+
+.about__image {
+    border-radius: var(--radius);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.stats {
+    background-color: var(--color-primary);
+    padding: 56px 0;
+}
+
+.stats__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    text-align: center;
+}
+
+.stats__item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stats__number {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    color: var(--color-accent);
+}
+
+.stats__label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+
+/* ==========================================================================
+   10. КАТАЛОГ / ФИЛЬТР
+   ========================================================================== */
+
+.filter {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.filter__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter__field label {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.filter__field select {
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    background-color: var(--color-white);
+    min-width: 200px;
+}
+
+.catalog__count {
+    color: var(--color-text-muted);
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+}
+
+
+/* ==========================================================================
+   11. ФУТЕР
+   ========================================================================== */
+
+.site-footer {
+    background-color: var(--color-dark);
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 40px;
+}
+
+.site-footer__inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 32px;
+    padding: 56px 0 32px;
+}
+
+.footer-col__title {
+    color: var(--color-white);
+    font-size: 1rem;
+    margin-bottom: 16px;
+}
+
+.footer-col__text {
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-col__list li {
+    margin-bottom: 8px;
+}
+
+.footer-col__list a:hover,
+.footer-col__text a:hover {
+    color: var(--color-accent);
+}
+
+.logo--footer {
+    margin-bottom: 12px;
+}
+
+.site-footer__copy {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+
+/* ==========================================================================
+   12. MEDIA QUERIES
+   ========================================================================== */
+
+/* Tablet: ~768px и уже */
+@media (max-width: 768px) {
+    .section {
+        padding: 56px 0;
+    }
+
+    .advantages__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reviews__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contacts__inner,
+    .about__inner {
+        grid-template-columns: 1fr;
+    }
+
+    .stats__list {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 32px;
+    }
+
+    .site-footer__inner {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Бургер-меню: показываем кнопку, а список пунктов прячем за экран
+       и выезжаем им сверху, когда добавлен класс is-open (его ставит script.js) */
+    .burger {
+        display: flex;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background-color: var(--color-white);
+        border-bottom: 1px solid var(--color-border);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px 20px;
+        gap: 20px;
+        transform: translateY(-150%);
+        opacity: 0;
+        visibility: hidden;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .main-nav.is-open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .main-nav__list {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .burger.is-open span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .burger.is-open span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .burger.is-open span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+}
+
+/* Mobile: ~480px и уже */
+@media (max-width: 480px) {
+    .advantages__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats__list {
+        grid-template-columns: 1fr;
+    }
+
+    .site-footer__inner {
+        grid-template-columns: 1fr;
+    }
+
+    .filter {
+        flex-direction: column;
+    }
+
+    .filter__field select {
+        min-width: 100%;
+    }
+
+    .hero__title {
+        font-size: 1.9rem;
+    }
+}
